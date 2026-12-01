@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moving to Little Learners…</title>
+  <link rel="canonical" href="https://rajeswarandhandapani.com/kid-Learning-games/">
+  <meta http-equiv="refresh" content="0; url=/kid-Learning-games/">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.5rem;
+      text-align: center;
+      color: #1f2937;
+      background: #f8fafc;
+    }
+    a { color: #2563eb; font-weight: 600; }
+  </style>
+  <script>
+    (async () => {
+      const target = '/kid-Learning-games/' + (window.location.hash || '');
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await Promise.race([
+            navigator.serviceWorker.getRegistrations(),
+            new Promise((resolve) => setTimeout(() => resolve([]), 500)),
+          ]);
+          await Promise.all(
+            regs
+              .filter((r) => r.scope && r.scope.includes('/games/'))
+              .map((r) => r.unregister().catch(() => false))
+          );
+        }
+      } catch {
+        /* ignore storage/SW restrictions and still redirect */
+      }
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Little Learners has moved</h1>
+    <p>Redirecting you to the updated app… <a href="/kid-Learning-games/">Continue to Little Learners</a></p>
+  </main>
+</body>
+</html>
